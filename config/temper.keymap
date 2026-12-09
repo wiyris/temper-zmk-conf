@@ -7,24 +7,25 @@
 #define DEF 0
 #define NAV 1
 #define NUM 2
-#define FUN 3
-#define SYS 4
+#define SYM 3
+#define FUN 4
+#define SYS 5
 
 #define XXX &none
 #define ___ &trans
 
 /* Global defaults */
-#define QUICK_TAP_MS 150
+#define QUICK_TAP_MS 175
 
 &lt {
     flavor = "balanced";
-    tapping-term-ms = <200>;
+    tapping-term-ms = <280>;
     quick-tap-ms = <QUICK_TAP_MS>;
 };
 
 &mt {
     flavor = "balanced";
-    tapping-term-ms = <200>;
+    tapping-term-ms = <280>;
     quick-tap-ms = <QUICK_TAP_MS>;
 };
 
@@ -45,7 +46,7 @@ MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
         // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
                 &kp Q         &kp X         &kp M         &kp C         &kp V             &kp K         &kp P       &kp COMMA      &kp DOT     &kp SLASH
         // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
-                                             XXX      &mt LGUI ESC   &lt NAV TAB      &lt NUM SPACE    &kp RET         XXX
+                                             XXX      &mt LGUI ESC   &lt NAV TAB      &lt NUM SPACE  &lt SYM RET         XXX
         //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
             >;
         };
@@ -53,11 +54,11 @@ MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
         nav_layer {
             bindings = <
         // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                 XXX           XXX      &kp LC(PGUP)  &kp LC(PGDN)       XXX               XXX        &kp HOME      &kp PGDN      &kp PGUP      &kp END
+                 XXX           XXX      &kp LC(PGUP)  &kp LC(PGDN)       XXX              XXX        &kp HOME      &kp PGDN      &kp PGUP      &kp END
         // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-              &kp LGUI      &kp LALT      &kp LCTRL    &kp LSHIFT    &kp LC(U)             XXX        &kp LEFT      &kp DOWN      &kp UP       &kp RIGHT
+              &kp LGUI   &hml LALT PGUP &hml LCTRL PGDN &kp LSHIFT       XXX              XXX        &kp LEFT      &kp DOWN      &kp UP       &kp RIGHT
         // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                 XXX           XXX           XXX           XXX       &kp LC(D)             XXX           XXX           XXX        &kp DOT          XXX
+                 XXX           XXX           XXX           XXX           XXX              XXX           XXX           XXX        &kp DOT          XXX
         // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
                                              XXX           XXX           XXX            &kp SPACE      &kp RET         XXX
         //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
@@ -67,13 +68,27 @@ MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
         num_layer {
             bindings = <
         // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                 XXX         &kp N4        &kp N5        &kp N6          XXX                XXX          XXX           XXX          XXX            XXX
+                 XXX         &kp N4        &kp N5        &kp N6          XXX               XXX          XXX           XXX          XXX            XXX
         // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-               &kp N0        &kp N1        &kp N2        &kp N3          XXX                XXX      &kp SPACE     &kp DOWN       &kp UP        &kp RET
+               &kp N0        &kp N1        &kp N2        &kp N3          XXX               XXX      &kp SPACE     &kp DOWN       &kp UP        &kp RET
         // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-                 XXX         &kp N7        &kp N8        &kp N9          XXX                XXX          XXX           XXX       &kp DOT          XXX
+                 XXX         &kp N7        &kp N8        &kp N9          XXX               XXX          XXX           XXX       &kp DOT          XXX
         // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
-                                             XXX         &kp TAB       &kp N0               XXX          XXX           XXX
+                                             XXX         &kp TAB       &kp N0              XXX          XXX           XXX
+        //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
+            >;
+        };
+
+        sym_layer {
+            bindings = <
+        // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
+              &kp EXCL      &kp LBRC     &kp RBRC       &kp AT        &kp GRAVE         &kp SEMI      &kp COLON     &kp LBKT      &kp RBKT        XXX
+        // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+              &kp CARET     &kp LPAR     &kp RPAR      &kp DOLLAR     &kp TILDE            XXX        &kp SPACE      XXX           XXX           &kp RET
+        // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
+              &kp STAR      &kp AMPS      &kp PRCNT     &kp HASH         XXX               XXX           XXX          XXX           XXX        &kp SLASH
+        // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
+                                            XXX           XXX            XXX             XXX           XXX           XXX
         //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
             >;
         };
@@ -107,6 +122,3 @@ MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
         };
     };
 };
-
-// vim: filetype=c
-// vim: syntax=off
