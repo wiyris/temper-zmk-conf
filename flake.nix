@@ -43,7 +43,7 @@
           board = "nice_nano@2.0.0//zmk";
           shield = "temper_%PART%";
 
-          zephyrDepsHash = "sha256-8nhoLpQBg7BaeJoEoQ4FVLMtd5Hv3ATPBQSi4f8K9ok=";
+          zephyrDepsHash = "sha256-9PSg0/+XBlTk+wFyi6B9r7zHp3un0jnFyvyfrXwj9JU=";
 
           meta = {
             description = "ZMK firmware";
